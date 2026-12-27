@@ -1,5 +1,5 @@
 /* halaman.js — isi setiap menu. Semua angka dihitung RH (logika.js) dari Cermin di memori. */
-var S = { tx: { mode: 'bulan', bulan: kini().bulan, akun: '', tipe: '', kat: '', q: '', n: 50 }, bud: null, budBulan: kini().bulan, sav: { bulan: kini().bulan }, keg: { jenis: 'Harian', t: kini().hari }, blj: { Bulanan: kini().hari, Mingguan: kini().hari }, ciut: false, laporan: null, rahasia: null };
+var S = { tx: { mode: 'bulan', bulan: kini().bulan, akun: '', tipe: '', kat: '', q: '', n: 50 }, bud: null, budBulan: kini().bulan, sav: { bulan: kini().bulan }, keg: { jenis: 'Harian', t: kini().hari }, blj: { Bulanan: kini().hari, Mingguan: kini().hari }, laporan: null, rahasia: null };
 var Bagian = {
   status: function () {
     if (DEMO) return '<span class="st contoh">Mode contoh, data tidak disimpan</span>'; var n = Antre.d.length; if (!n) return '';

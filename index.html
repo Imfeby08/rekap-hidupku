@@ -13,32 +13,30 @@
 <link rel="icon" href="./ikon/ikon-192.png">
 <link rel="apple-touch-icon" href="./ikon/ikon-180.png">
 <link rel="preload" href="./css/rubik.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./css/style.css?v=1.0.0">
+<link rel="stylesheet" href="./css/sidebar.css?v=1.1.0">
+<link rel="stylesheet" href="./css/style.css?v=1.1.0">
 </head>
 <body data-layar="awal">
 <main id="masuk" hidden></main>
 <div id="app" hidden>
-  <div class="jendela">
-    <aside class="samping"><div>
-      <div class="merek"><img src="./ikon/ikon-192.png" alt="" width="40" height="40"><div><b>Rekap Hidupku</b><small>Catatan pribadi</small></div><button class="bulat" data-a="menu.ciut" aria-label="Ciutkan atau lebarkan menu"><svg class="ik" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button></div>
-      <nav id="menu" aria-label="Menu utama"></nav>
-      <div class="jr"><b>Isi jurnal malam ini</b><small>Dua menit saja sebelum tidur.</small><a class="tb" href="#/kegiatan">Tulis sekarang</a></div>
-    </div></aside>
-    <main id="isi" tabindex="-1"></main>
+  <div class="jendela bingkai">
+    <aside class="sidebar"></aside>
+    <div class="konten"><main id="isi" tabindex="-1"></main></div>
   </div>
-  <nav id="bawah" aria-label="Menu utama"></nav>
+  <nav class="nav-bawah" aria-label="Menu utama"></nav>
 </div>
 <div id="status" role="status"></div>
 <dialog id="lembar" class="lembar"></dialog>
 <div id="pesan" class="pesan" role="status" popover="manual" hidden></div>
 <noscript>Aplikasi ini membutuhkan JavaScript.</noscript>
 <script src="./js/config.js?v=1.0.0"></script>
-<script src="./js/ikon.js?v=1.0.0"></script>
+<script src="./js/ikon.js?v=1.1.0"></script>
 <script src="./js/logika.js?v=1.0.0"></script>
 <script src="./js/inti.js?v=1.0.0"></script>
 <script src="./js/ui.js?v=1.0.0"></script>
 <script src="./js/ekspor.js?v=1.0.0"></script>
-<script src="./js/halaman.js?v=1.0.0"></script>
-<script src="./js/app.js?v=1.0.0"></script>
+<script src="./js/halaman.js?v=1.1.0"></script>
+<script src="./js/sidebar.js?v=1.1.0"></script>
+<script src="./js/app.js?v=1.1.0"></script>
 </body>
 </html>

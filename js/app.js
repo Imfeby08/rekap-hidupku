@@ -1,20 +1,29 @@
 /* app.js — perpindahan halaman, tombol, dan formulir */
-var MENU = [['dashboard', 'Dashboard', 'dashboard'], ['transaksi', 'Keuangan', 'dompet'], ['kegiatan', 'Kegiatan', 'kalender'], ['belanja', 'Belanja', 'keranjang'], ['pengaturan', 'Pengaturan', 'atur']];
-var UANG = ['transaksi', 'simulasi', 'saving'];
+var UANG = ['transaksi', 'simulasi', 'saving'], Navigasi = null;           // Navigasi = sidebar.js, digambar sekali lalu hanya ditandai
 var App = {
   kini: '', pasang: null, _antre: 0,
   layar: function (n) { document.body.dataset.layar = n; if (n === 'masuk') { el('#masuk').hidden = false; el('#app').hidden = true; layarMasuk(); } else { el('#masuk').hidden = true; el('#app').hidden = false; } },
   rute: function () { var r = location.hash.replace(/^#\/?/, '').split('?')[0]; return Halaman[r] ? r : 'dashboard'; },
-  buka: function () { if (this.rute() === 'pengaturan' && !S.rahasia && !DEMO && Api.token) Api.panggil('rahasia.lihat').then(function (r) { S.rahasia = r; App.gambar(); }, function () { }); var r = this.rute(), pindah = r !== this.kini; this.kini = r; this.menu(); this.isi(); if (pindah) { window.scrollTo(0, 0); el('#isi').focus({ preventScroll: true }); } document.title = { dashboard: 'Rekap Hidupku', transaksi: 'Transaksi', simulasi: 'Budget', saving: 'Saving & tagihan', kegiatan: 'Kegiatan', belanja: 'Belanja', pengaturan: 'Pengaturan' }[r] + (r === 'dashboard' ? '' : ' · Rekap Hidupku'); },
+  buka: function () { if (this.rute() === 'pengaturan' && !S.rahasia && !DEMO && Api.token) Api.panggil('rahasia.lihat').then(function (r) { S.rahasia = r; App.gambar(); }, function () { }); var r = this.rute(), pindah = r !== this.kini; this.kini = r; this.menu(); this.isi(); if (pindah) { window.scrollTo(0, 0); el('#isi').scrollTop = 0; el('#isi').focus({ preventScroll: true }); } document.title = { dashboard: 'Rekap Hidupku', transaksi: 'Transaksi', simulasi: 'Budget', saving: 'Saving & tagihan', kegiatan: 'Kegiatan', belanja: 'Belanja', pengaturan: 'Pengaturan' }[r] + (r === 'dashboard' ? '' : ' · Rekap Hidupku'); },
   isi: function () {
     var a = el('#isi'); if (!Cermin.siap) { a.innerHTML = '<div class="kerangka" aria-label="Memuat data"><i></i><i></i><i></i><i></i><i></i><i></i></div>'; return; }
     if (a.dataset.rute !== this.kini) { a.innerHTML = ''; a.dataset.rute = this.kini; } gambarKe(a, Halaman[this.kini]());
   },
   gambar: function () { var s = this; if (this._antre) return; this._antre = requestAnimationFrame(function () { s._antre = 0; if (Cermin.siap && document.body.dataset.layar === 'app') s.isi(); }); },
   menu: function () {
-    var r = this.kini, uang = UANG.indexOf(r) >= 0;
-    el('#menu').innerHTML = MENU.map(function (m) { var on = m[0] === r || (m[0] === 'transaksi' && uang); return '<a href="#/' + m[0] + '" class="' + (m[0] === 'transaksi' && uang ? 'induk' : '') + '"' + (on ? ' aria-current="page"' : '') + ' title="' + m[1] + '">' + ik(m[2]) + '<span>' + m[1] + '</span></a>' + (m[0] === 'transaksi' ? '<div class="anak">' + [['transaksi', 'Transaksi & rekap'], ['simulasi', 'Simulasi budget'], ['saving', 'Saving & tagihan']].map(function (x) { return '<a href="#/' + x[0] + '"' + (x[0] === r ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('') + '</div>' : ''); }).join('');
-    el('#bawah').innerHTML = MENU.map(function (m) { var on = m[0] === r || (m[0] === 'transaksi' && uang); return '<a href="#/' + m[0] + '"' + (on ? ' aria-current="page"' : '') + '>' + ik(m[2], 22) + '<span>' + ({ dashboard: 'Beranda', pengaturan: 'Atur' }[m[0]] || m[1]) + '</span></a>'; }).join('');
+    if (!Navigasi) Navigasi = Sidebar.pasang({
+      kunci: 'rekap', nama: 'Rekap Hidupku', logo: '<img src="./ikon/ikon-192.png" alt="" width="40" height="40">', ke: function (h) { location.hash = h; }, utamaHp: ['dashboard', 'keuangan', 'kegiatan', 'belanja'],
+      sisip: '<div class="jr"><b>Isi jurnal malam ini</b><small>Dua menit saja sebelum tidur.</small><a class="tb" href="#/kegiatan">Tulis sekarang</a></div>',
+      menu: [
+        { id: 'dashboard', label: 'Dashboard', labelHp: 'Beranda', ikon: ik('dashboard'), href: '#/dashboard' },
+        { id: 'keuangan', label: 'Keuangan', ikon: ik('dompet'), sub: [{ id: 'transaksi', label: 'Transaksi & rekap', ikon: ik('pindah'), href: '#/transaksi' }, { id: 'simulasi', label: 'Simulasi budget', ikon: ik('porsi'), href: '#/simulasi' }, { id: 'saving', label: 'Saving & tagihan', ikon: ik('tabungan'), href: '#/saving' }] },
+        { id: 'kegiatan', label: 'Kegiatan', ikon: ik('kalender'), href: '#/kegiatan' },
+        { id: 'belanja', label: 'Belanja', ikon: ik('keranjang'), href: '#/belanja' },
+        { id: 'pengaturan', label: 'Pengaturan', ikon: ik('atur'), href: '#/pengaturan', bawah: true },
+        { id: 'keluar', label: 'Keluar', ikon: ik('keluar'), bawah: true, aksi: function () { jaga(Aksi['app.keluar']); } }
+      ]
+    });
+    var uang = UANG.indexOf(this.kini) >= 0; Navigasi.tandai(uang ? 'keuangan' : this.kini, uang ? this.kini : '');
   }
 };
 
@@ -116,7 +125,6 @@ var Aksi = {
   'lembar.tutup': function () { Lembar.tutup(); }, 'lembar.hapus': function () { var f = Lembar.o && Lembar.o.hapus; if (f) f(); },
   'antre.ulang': function () { Antre.gagal = 0; Antre.kirim(); },
   'notif.buka': function () { var n = notif(); Lembar.buka({ judul: 'Notifikasi', lebar: 'kecil', isi: n.length ? '<div class="nts">' + n.map(function (x) { return '<a class="nt ' + x.jenis + '" href="#/' + x.ke + '" data-a="lembar.tutup"><strong>' + h(x.judul) + '</strong><span>' + h(x.isi) + '</span></a>'; }).join('') + '</div>' : '<p>Tidak ada yang perlu diingatkan sekarang.</p>' }); },
-  'menu.ciut': function () { S.ciut = !S.ciut; document.body.classList.toggle('ciut', S.ciut); try { localStorage.setItem('rh_ciut', S.ciut ? '1' : '0'); } catch (e) { } },
   'tx.baru': function () { formTx(); }, 'tx.ubah': function (d) { formTx(Cermin.db.get('Transaksi', d.v)); },
   'tx.mode': function (d) { S.tx.mode = d.v; S.tx.n = 50; App.isi(); }, 'tx.bulan': function (d) { S.tx.bulan = d.v; S.tx.mode = 'bulan'; S.tx.n = 50; App.isi(); },
   'tx.geser': function (d) { S.tx.bulan = geserBulan(S.tx.bulan, d.n * (S.tx.mode === 'tahun' ? 12 : 1)); S.tx.n = 50; App.isi(); }, 'tx.lagi': function () { S.tx.n += 100; App.isi(); },
@@ -231,7 +239,7 @@ window.addEventListener('appinstalled', function () { App.pasang = null; App.gam
 
 /* ---------- Mulai ---------- */
 (function () {
-  try { S.ciut = localStorage.getItem('rh_ciut') === '1'; } catch (e) { } document.body.classList.toggle('ciut', S.ciut); Cermin.kosong();
+  Cermin.kosong();
   if (DEMO) { Contoh.isi(); App.layar('app'); App.buka(); Antre.status(); }
   else if (ADA_SERVER && Sesi.pulihkan()) {                                                      // sudah pernah masuk: tampil dari perangkat, lalu cocokkan di latar
     var ada = Cermin.pulihkan(); App.layar('app'); App.buka(); Antre.status();
